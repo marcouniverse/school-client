@@ -54,12 +54,12 @@ public class BrowseTrailController {
 
     @GetMapping("/api/trails/{id}/waymarkers")
         public List<TrailWaymarker> listWaymarkers(@PathVariable("id") long trailId) {
-            String sql = """
-                SELECT id, name, description, latitude, longitude
-                FROM waymarkers
-                WHERE trail_id = ?
-                ORDER BY id
-                """;
+        String sql = """
+            SELECT id, name, latitude, longitude
+            FROM waymarkers
+            WHERE trail_id = ?
+            ORDER BY id
+            """;
             return jdbc.query(sql, (row, rowNumber) -> new TrailWaymarker(
                     row.getLong("id"),
                     row.getString("name"),
