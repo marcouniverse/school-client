@@ -2,6 +2,7 @@ package com.example.trailtales.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -17,11 +18,16 @@ public class SecurityConfig {
             "/login",
             "/waymarker/**",
             "/index",
+            "/signup",
             "/",
             "/discover",
             "/leaderboard",
             "/styles/**",
-            "/scripts/**"
+            "/scripts/**",
+            "/browsetrails/**",
+            "/api/trails/**",
+            "/trail-details/**",
+            "/trail-map/**"
     };
 
     private static final String[] ENDPOINTS_MEMBER = {
@@ -49,7 +55,7 @@ public class SecurityConfig {
                 .requestMatchers(ENDPOINTS_ADMIN).hasRole("ADMIN")
                 .anyRequest().authenticated())
                 .formLogin(form -> form.loginPage("/login")
-                    .defaultSuccessUrl("/index", true)
+                    .defaultSuccessUrl("/index?loginSuccess", true)
                     .failureUrl("/login?error"))
                 .logout(logout -> logout
                         .logoutUrl("/logout")
