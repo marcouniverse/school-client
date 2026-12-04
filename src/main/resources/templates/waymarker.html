@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" th:href="@{/styles/tokens.css}">
     <link rel="stylesheet" th:href="@{/styles/base.css}">
+    <link rel="stylesheet" th:href="@{/styles/pages/waymarker.css}">
     <link rel="stylesheet" th:href="@{/styles/components/navigationBar.css}">
     <link rel="stylesheet" th:href="@{/styles/components/dialog.css}">
     <script th:src="@{/script/waymarker-version.js}" defer></script>
@@ -13,7 +14,10 @@
 <body>
 <header th:replace="~{fragments/navigationBar :: navigationBar}"></header>
 <h1 th:text="${waymarker.name}"></h1>
-<button type="button" id="child-version-toggle" aria-pressed="false" aria-controls="adult-version child-version">Child Version</button>
+<label class="version-switch">
+    <input type="checkbox" id="child-version-toggle" role="switch" aria-controls="adult-version child-version">
+    Child Version
+</label>
 
 <section id="adult-version">
     <!--Put the adult description here-->
